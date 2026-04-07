@@ -8,7 +8,9 @@ function AddToDo({ todos, setTodos }) {
         setInputValue(e.target.value);
     };
 
-    const handleAddTask = () => {
+    const handleAddTask = (e) => {
+        e.preventDefault();
+
         if (inputValue.trim() !== '') {
             const newTask = {
                 id: todos.length + 1,
@@ -17,12 +19,12 @@ function AddToDo({ todos, setTodos }) {
             };
             setTodos([...todos, newTask]);
 
-            setInputValue('');
         }
+        setInputValue('');
     };
 
     return (
-        <div className="add-todo">
+        <form className="add-todo">
             <input
                 type="text"
                 placeholder="Add a new task..."
@@ -30,7 +32,7 @@ function AddToDo({ todos, setTodos }) {
                 onChange={handleInputChange}
             />
             <button onClick={handleAddTask}>Add</button>
-        </div>
+        </form>
     )
 }
 

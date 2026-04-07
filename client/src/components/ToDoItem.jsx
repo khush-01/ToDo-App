@@ -1,18 +1,9 @@
-import { useState } from "react";
 import '../css/ToDoItem.css'
 
-function ToDoItem({ key, todo }) {
-    var [isChecked, setIsChecked] = useState(todo.completed);
-
+function ToDoItem({ id, todo, markComplete }) {
     return (
-        <div className="todo-item">
-            <input
-                type="checkbox"
-                id={`todo-${key}`}
-                checked={isChecked}
-                onChange={() => setIsChecked(!isChecked)}
-            />
-            <label htmlFor={`todo-${key}`}>{todo.title}</label>
+        <div className={`todo-item ${todo.completed ? 'strikethrough' : ''}`} onClick={() => markComplete(todo.id)}>
+            <label htmlFor={`todo-${id}`}>{todo.title}</label>
         </div>
     )
 }

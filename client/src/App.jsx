@@ -24,11 +24,20 @@ function App() {
 
   var [todos, setTodos] = useState(todoList);
 
+  const markComplete = (id) => {
+    setTodos(todos.map(todo => {
+      if (todo.id === id) {
+        todo.completed = !todo.completed
+      }
+      return todo;
+    }))
+  }
+
   return (
     <>
       <h1>To-Do List</h1>
       <AddToDo todos={todos} setTodos={setTodos} />
-      <ToDoList todos={todos} />
+      <ToDoList todos={todos} markComplete={markComplete} />
     </>
   )
 }

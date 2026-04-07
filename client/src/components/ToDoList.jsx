@@ -1,12 +1,12 @@
 import ToDoItem from "./ToDoItem";
 import '../css/ToDoList.css'
 
-function ToDoList({ todos }) {
+function ToDoList({ todos, markComplete }) {
     return (
         <div className="todo-list">
-            <ul>
-                {todos.map(todo => <ToDoItem key={todo.id} todo={todo} />)}
-            </ul>
+            {todos.map((todo) => (
+                <ToDoItem id={todo.id} todo={todo} markComplete={markComplete} />
+            ))}
         </div>
     )
 }
