@@ -3,3 +3,12 @@ h1 {
     margin: 1rem;
     color: rgb(91, 227, 54);
 }
+
+.delBtn {
+    background-color: transparent;
+    border: none;
+    color: red;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-left: 0.5rem;
+}

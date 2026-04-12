@@ -19,6 +19,17 @@ function AddToDo({ todos, setTodos }) {
             };
             setTodos([...todos, newTask]);
 
+            fetch('http://localhost:3000/api/tasks/createnew', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(newTask)
+            })
+                .then(res => res.json())
+                .then(data => console.log('Task added:', data))
+                .catch(err => console.error('Error adding task:', err));
+
         }
         setInputValue('');
     };
